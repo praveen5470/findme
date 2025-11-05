@@ -147,20 +147,18 @@ const FiltersPanel = ({ filters, setFilters }: Props) => {
           <div>
             <p className="font-medium mb-2">Location</p>
             <input
-              type="text"
-              placeholder="Type to Search"
-              className="w-full px-2 py-1 border border-gray-300 rounded mb-2"
-              value={locationSearch}
-              onChange={(e) => {
-                const value = e.target.value;
-                setLocationSearch(value);
-                setFilters((prev) => ({
-                  ...prev,
-                  location: value ? [value.trim()] : [],
-                }));
-              }}
-            />
-            {FILTER_OPTIONS.location.map((loc) => (
+            type="text"
+            placeholder="Type to Search"
+            className="w-full px-2 py-1 border border-gray-300 rounded mb-2"
+            value={locationSearch}
+            onChange={(e) => setLocationSearch(e.target.value)}
+          />
+
+          {FILTER_OPTIONS.location
+            .filter((loc) =>
+              loc.toLowerCase().includes(locationSearch.toLowerCase())
+            )
+            .map((loc) => (
               <label key={loc} className="block">
                 <input
                   type="checkbox"
@@ -171,6 +169,7 @@ const FiltersPanel = ({ filters, setFilters }: Props) => {
                 {loc}
               </label>
             ))}
+
           </div>
         </div>
 
